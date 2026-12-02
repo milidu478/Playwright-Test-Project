@@ -30,4 +30,9 @@ test.only('Page Context First Playwright Test', async ({page})=>{
     await signInButton.click();
     const cardTitles = page.locator('.card-body a');
     await expect(cardTitles).toHaveCount(4);
+    const firstCardTitle = await cardTitles.first().textContent();
+    console.log(firstCardTitle);
+    const secondCardTitle = await cardTitles.nth(1).textContent();
+    console.log(secondCardTitle);
+
 });
