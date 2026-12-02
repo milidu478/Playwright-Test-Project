@@ -7,14 +7,27 @@ test('Browser Context First Playwright Test', async ({browser})=>{
 });
 
 test.only('Page Context First Playwright Test', async ({page})=>{
+
+    const username = page.locator('#username');
+    const password = page.locator('#password');
+    const signInButton = page.locator('#signInBtn');
+
     await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
     const title = await page.title();
     console.log(title);
     await expect(page).toHaveTitle('LoginPage Practise | Rahul Shetty Academy');
-    await page.locator('#username').fill('rahulshettyacadem');
-    await page.locator('#password').fill('learning');
-    await page.locator('#signInBtn').click();
+    await username.fill('rahulshettyacadem');
+    await password.fill('learning');
+    await signInButton.click();
     const errorMessage = await page.locator("[style*='block']").textContent();
     console.log(errorMessage);
     await expect(page.locator("[style*='block']")).toContainText('Incorrect');
+
+    await username.fill('');
+    await password.fill('');
+    await username.fill('rahulshettyacademy');
+    await password.fill('Learning@830$3mK2');
+    await signInButton.click();
+    const cardTitles = page.locator('.card-body a');
+    await expect(cardTitles).toHaveCount(4);
 });
