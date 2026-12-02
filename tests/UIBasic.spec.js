@@ -6,7 +6,7 @@ test('Browser Context First Playwright Test', async ({browser})=>{
     await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
 });
 
-test.only('Page Context First Playwright Test', async ({page})=>{
+test('Page Context First Playwright Test', async ({page})=>{
 
     const username = page.locator('#username');
     const password = page.locator('#password');
