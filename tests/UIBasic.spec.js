@@ -11,6 +11,9 @@ test.only('Page Context First Playwright Test', async ({page})=>{
     const username = page.locator('#username');
     const password = page.locator('#password');
     const signInButton = page.locator('#signInBtn');
+    const cardTitles = page.locator('.card-body a');
+    const firstCardTitle = cardTitles.first().textContent();
+    const secondCardTitle = cardTitles.nth(1).textContent();
 
     await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
     const title = await page.title();
@@ -28,11 +31,9 @@ test.only('Page Context First Playwright Test', async ({page})=>{
     await username.fill('rahulshettyacademy');
     await password.fill('Learning@830$3mK2');
     await signInButton.click();
-    const cardTitles = page.locator('.card-body a');
     await expect(cardTitles).toHaveCount(4);
-    const firstCardTitle = await cardTitles.first().textContent();
-    console.log(firstCardTitle);
-    const secondCardTitle = await cardTitles.nth(1).textContent();
-    console.log(secondCardTitle);
+    console.log(await firstCardTitle);
+    console.log(await secondCardTitle);
+    console.log(await cardTitles.allTextContents());
 
 });
