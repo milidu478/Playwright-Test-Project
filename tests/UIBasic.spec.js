@@ -11,4 +11,10 @@ test.only('Page Context First Playwright Test', async ({page})=>{
     const title = await page.title();
     console.log(title);
     await expect(page).toHaveTitle('LoginPage Practise | Rahul Shetty Academy');
+    await page.locator('#username').fill('rahulshettyacadem');
+    await page.locator('#password').fill('learning');
+    await page.locator('#signInBtn').click();
+    const errorMessage = await page.locator("[style*='block']").textContent();
+    console.log(errorMessage);
+    await expect(page.locator("[style*='block']")).toContainText('Incorrect');
 });
