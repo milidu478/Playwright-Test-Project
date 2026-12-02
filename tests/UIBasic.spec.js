@@ -37,3 +37,24 @@ test('Page Context First Playwright Test', async ({page})=>{
     console.log(await cardTitles.allTextContents());
 
 });
+
+test.only('UI Control Test', async ({page})=>{
+
+    const username = page.locator('#username');
+    const password = page.locator('#password');
+    const signInButton = page.locator('#signInBtn');
+    const documentLink = page.locator("[href*='documents-request']");
+    const dropdown = page.locator('select.form-control');
+
+    await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
+    await dropdown.selectOption('Student');
+    await page.locator('.customradio').last().click();
+    await page.locator('#okayBtn').click();
+    console.log(await page.locator('.customradio').last().isChecked());
+    await expect(page.locator('.customradio').last()).toBeChecked();
+    await page.locator('#terms').click();
+    await expect(page.locator('#terms')).toBeChecked();
+    await page.locator('#terms').uncheck();
+    expect (await page.locator('#terms').isChecked()).toBeFalsy();
+    await expect(documentLink).toHaveAttribute('class','blinkingText');
+});
