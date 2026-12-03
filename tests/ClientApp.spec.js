@@ -13,13 +13,19 @@ test('Page Context First Playwright Test', async ({page})=>{
     await page.locator('.card-body b').last().waitFor();
     const allTitles = await page.locator('.card-body b').allTextContents();
     console.log(allTitles);
-    
+
     const count = await products.count();
     for(let i=0;i<count;i++){
-        if(await products.nth(i).locator('b').textContent() === 'adidas original'){
+        if(await products.nth(i).locator('b').textContent() === 'ZARA COAT 3'){
             await products.nth(i).locator('text= Add To Cart').click();
             break;
         }
     }
+
+    await page.locator("[routerlink*='cart']").click();
+    await page.locator('div li').first().waitFor();
+    const bool = await page.locator('h3:has-text("ZARA COAT 3")').isVisible();
+    expect(bool).toBeTruthy();
+    await page.pause();
 
 });
