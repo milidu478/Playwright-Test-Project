@@ -4,9 +4,10 @@ const {test,expect} = require('@playwright/test');
 test('Page Context First Playwright Test', async ({page})=>{
 
     const products = page.locator('.card-body');
+    const email = 'milidu478@gmail.com';
 
     await page.goto('https://rahulshettyacademy.com/client/');
-    await page.locator('#userEmail').fill('milidu478@gmail.com');
+    await page.locator('#userEmail').fill(email);
     await page.locator('#userPassword').fill('Pass@123');
     await page.locator('#login').click();
     //await page.waitForLoadState('networkidle');
@@ -39,6 +40,12 @@ test('Page Context First Playwright Test', async ({page})=>{
             break;
         }
     }
+
+    await expect(page.locator('.user__name [type="text"]').first()).toHaveText(email);
+    await page.locator('.action__submit').click();
+    await expect(page.locator('.hero-primary')).toHaveText(' Thankyou for the order. ');
+    const orderId = await page.locator('.em-spacer-1 .ng-star-inserted').textContent();
+    console.log(orderId);
 
     await page.pause();
 
