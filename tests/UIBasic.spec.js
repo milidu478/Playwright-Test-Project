@@ -38,7 +38,7 @@ test('Page Context First Playwright Test', async ({page})=>{
 
 });
 
-test.only('UI Control Test', async ({page})=>{
+test('UI Control Test', async ({page})=>{
 
     const username = page.locator('#username');
     const password = page.locator('#password');
@@ -57,4 +57,27 @@ test.only('UI Control Test', async ({page})=>{
     await page.locator('#terms').uncheck();
     expect (await page.locator('#terms').isChecked()).toBeFalsy();
     await expect(documentLink).toHaveAttribute('class','blinkingText');
+});
+
+test.only('Child Window Test', async ({browser})=>{
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    const documentLink = page.locator("[href*='documents-request']");
+    await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
+    
+    const [newPage] = await Promise.all([
+        context.waitForEvent('page'),
+        documentLink.click()
+    ]);
+
+    const text = await newPage.locator('.red').textContent();
+    const arrayText = text.split('@');
+    const domain = arrayText[1].split(' ')[0];
+    console.log(text);
+    console.log(domain);
+    await page.locator('#username').fill(domain);
+    page.pause();
+
+
+
 });
