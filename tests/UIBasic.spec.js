@@ -76,8 +76,7 @@ test.only('Child Window Test', async ({browser})=>{
     console.log(text);
     console.log(domain);
     await page.locator('#username').fill(domain);
-    page.pause();
-
-
+    console.log(await page.locator('#username').inputValue());
+    await page.pause();
 
 });
