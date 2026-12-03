@@ -59,7 +59,7 @@ test('UI Control Test', async ({page})=>{
     await expect(documentLink).toHaveAttribute('class','blinkingText');
 });
 
-test.only('Child Window Test', async ({browser})=>{
+test('Child Window Test', async ({browser})=>{
     const context = await browser.newContext();
     const page = await context.newPage();
     const documentLink = page.locator("[href*='documents-request']");
