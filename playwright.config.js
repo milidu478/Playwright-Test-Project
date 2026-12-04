@@ -14,6 +14,8 @@ const config =({
   use: {
     browserName: 'chromium',
     headless: false,
+    actionTimeout: 10 * 1000, //action timeout
+    navigationTimeout: 30 * 1000, //url load timeout
   },
 });
 
