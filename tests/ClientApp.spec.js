@@ -47,6 +47,21 @@ test('Page Context First Playwright Test', async ({page})=>{
     const orderId = await page.locator('.em-spacer-1 .ng-star-inserted').textContent();
     console.log(orderId);
 
+    await page.locator('button[routerlink*="myorders"]').click();
+    await page.locator('tbody tr').first().waitFor();
+    const rows = page.locator('tbody tr');
+    const rowCount = await rows.count();
+
+    for(let i=0;i<rowCount;i++){
+        const rowOrderId = await rows.nth(i).locator('th').textContent();
+        if(orderId.includes(rowOrderId)){
+            await rows.nth(i).locator('button').first().click();
+            break;
+        }
+    }
+
+    const orderDetailsPage =await page.locator('.col-text').textContent();
+    expect(orderId.includes(orderDetailsPage)).toBeTruthy();
     await page.pause();
 
 });
