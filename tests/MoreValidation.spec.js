@@ -7,6 +7,12 @@ test("Popup Validation", async ({page})=>{
     await expect(page.locator("#displayed-text")).toBeHidden();
     await page.locator("#show-textbox").click();
     await expect(page.locator("#displayed-text")).toBeVisible();
+
+    page.on("dialog", dialog => dialog.accept());
+    await page.locator("#confirmbtn").click();
+
+    await page.locator("#mousehover").hover();
+
     await page.goto("https://google.com/");
     await page.goBack();
     await page.goForward();
