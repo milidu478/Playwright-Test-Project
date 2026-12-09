@@ -13,6 +13,13 @@ test("Popup Validation", async ({page})=>{
 
     await page.locator("#mousehover").hover();
 
+    const framePage = page.frameLocator("#courses-iframe");
+    await framePage.locator("li a[href*='lifetime-access']:visible").click();
+    const frameContent = await framePage.locator('.text h2').textContent();
+    const courseName = frameContent.split(" ")[1];
+    console.log(courseName);
+
+
     await page.goto("https://google.com/");
     await page.goBack();
     await page.goForward();
