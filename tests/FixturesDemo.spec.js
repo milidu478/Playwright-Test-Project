@@ -1,5 +1,5 @@
 const {test,expect} = require('@playwright/test');
-const {customtest} = require('../utils/fixtures.js');
+const {customtest} = require('./utils/fixtures.js');
 
 customtest('Fixture Demo Test', async ({authenticatedPage,createOrder})=>{
     await authenticatedPage.goto('https://rahulshettyacademy.com/client/');

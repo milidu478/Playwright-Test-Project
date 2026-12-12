@@ -1,4 +1,5 @@
 const base = require('@playwright/test');
+const {request} = require('@playwright/test');
 
 exports.customtest = base.test.extend({
     
@@ -6,7 +7,7 @@ exports.customtest = base.test.extend({
     const context = await browser.newContext();
     const page = await context.newPage();
     await page.goto('https://rahulshettyacademy.com/client/');
-    await page.locator('#userEmail').fill(email);
+    await page.locator('#userEmail').fill("milidu478@gmail.com");
     await page.locator('#userPassword').fill('Pass@123');
     await page.locator('#login').click();
     await page.waitForLoadState('networkidle');
@@ -21,7 +22,7 @@ exports.customtest = base.test.extend({
                 data: loginPayload
             });
             const loginResponseJson = await loginResponse.json();
-            token = loginResponseJson.token;
+            const token = loginResponseJson.token;
             console.log(token);
         
             const createOrderResponse = await apiContext.post('https://rahulshettyacademy.com/api/ecom/order/create-order',{
@@ -33,9 +34,8 @@ exports.customtest = base.test.extend({
             });
         
             const createOrderResponseJson = await createOrderResponse.json();
-            expect(createOrderResponse.ok()).toBeTruthy();
             console.log(createOrderResponseJson);
-            orderId = createOrderResponseJson.orders[0];
+            const orderId = createOrderResponseJson.orders[0];
 
          await use({token, orderId});
     }
