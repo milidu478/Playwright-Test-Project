@@ -12,6 +12,7 @@ exports.customtest = base.test.extend({
     await page.locator('#login').click();
     await page.waitForLoadState('networkidle');
     await use(page);
+    await page.close();
     },
 
     createOrder: async({},use)=>{
@@ -38,5 +39,12 @@ exports.customtest = base.test.extend({
             const orderId = createOrderResponseJson.orders[0];
 
          await use({token, orderId});
+         await apiContext.dispose();
+    },
+
+    testDataForOrder:{
+        productName : "adidas original",
+        userEmail : "milidu478@gmail.com",
+        userPassword : "Pass@123"
     }
 });
