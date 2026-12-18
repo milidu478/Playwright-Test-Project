@@ -13,9 +13,9 @@ workbook.xlsx.readFile('C:\\Users\\Admin\\Downloads\\download.xlsx').then(functi
 });
 */
 
-async function ExcelTest(searchText,change) {
+async function ExcelTest(filePath,searchText,change) {
   const workbook = new ExcelJs.Workbook();
-  await workbook.xlsx.readFile('C:\\Users\\Admin\\Downloads\\download.xlsx')
+  await workbook.xlsx.readFile(filePath)
   const worksheet = workbook.getWorksheet('Sheet1');
 
  const output = await readExcel(worksheet,searchText);
@@ -24,7 +24,7 @@ async function ExcelTest(searchText,change) {
   const cell = worksheet.getCell(output.row,output.column+change.colChange);
   cell.value = '325';
 
-  await workbook.xlsx.writeFile('C:\\Users\\Admin\\Downloads\\download.xlsx');
+  await workbook.xlsx.writeFile(filePath);
 }
 
 
@@ -43,16 +43,17 @@ async function readExcel(worksheet,searchText) {
 
 
 
-test("Upload download excel",async ({page})=>{
+test("Upload download excel",async ({page},testInfo)=>{
 
   await page.goto("https://rahulshettyacademy.com/upload-download-test/index.html");
   const downloadPromise=page.waitForEvent("download");
   await page.getByRole('button',{name:'Download'}).click();
-  await downloadPromise;
+  const download=await downloadPromise;
+  const filePath=testInfo.outputPath(download.suggestedFilename());
+  await download.saveAs(filePath);
 
-  ExcelTest("Mango",{rowChange:0,colChange:2});
-  await page.locator("#fileinput").click();
-  await page.locator("#fileinput").setInputFiles('C:\\Users\\Admin\\Downloads\\download.xlsx');
+  await ExcelTest(filePath,"Mango",{rowChange:0,colChange:2});
+  await page.locator("#fileinput").setInputFiles(filePath);
 
 
 
