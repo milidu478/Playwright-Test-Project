@@ -44,7 +44,7 @@ async function readExcel(worksheet,searchText) {
 
 
 test("Upload download excel",async ({page},testInfo)=>{
-
+  const searchText = "Mango";
   await page.goto("https://rahulshettyacademy.com/upload-download-test/index.html");
   const downloadPromise=page.waitForEvent("download");
   await page.getByRole('button',{name:'Download'}).click();
@@ -52,9 +52,9 @@ test("Upload download excel",async ({page},testInfo)=>{
   const filePath=testInfo.outputPath(download.suggestedFilename());
   await download.saveAs(filePath);
 
-  await ExcelTest(filePath,"Mango",{rowChange:0,colChange:2});
+  await ExcelTest(filePath,searchText,{rowChange:0,colChange:2});
   await page.locator("#fileinput").setInputFiles(filePath);
-
-
-
+  const textLocator= page.getByText(searchText);
+  const desiedRow= page.getByRole('row').filter({has :textLocator});
+  await expect(desiedRow.locator('#cell-4-undefined')).toContainText('325');
 })
