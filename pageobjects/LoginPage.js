@@ -15,6 +15,7 @@ class LoginPage {
         await this.userName.fill(userName);
         await this.password.fill(password);
         await this.signInButton.click();
+        await this.page.locator('.card-body b').last().waitFor();
     }
 }
 module.exports ={LoginPage};

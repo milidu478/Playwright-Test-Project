@@ -1,35 +1,19 @@
 const {test,expect} = require('@playwright/test');
-const {LoginPage} =require('../pageobjects/LoginPage');
-
+const {POManager} =require('../pageobjects/POManager');
 
 test('Page Context First Playwright Test', async ({page})=>{
+    const poManager =new POManager({page});
     const email = 'milidu478@gmail.com';
     const password = 'Pass@123';
-    const products = page.locator('.card-body');
-    const loginPage = new LoginPage({page});
+    const loginPage = poManager.getLoginPage();
+    const dashboardPage = poManager.getDashboardPage();
 
     await loginPage.goTo();
     await loginPage.validLogin(email,password);
+    await dashboardPage.searchProduct();
+    await dashboardPage.navigateToCart();
 
     
-
-
-
-    //await page.waitForLoadState('networkidle');
-    await page.locator('.card-body b').last().waitFor();
-    const allTitles = await page.locator('.card-body b').allTextContents();
-    console.log(allTitles);
-
-    const count = await products.count();
-    for(let i=0;i<count;i++){
-        if(await products.nth(i).locator('b').textContent() === 'ZARA COAT 3'){
-            await products.nth(i).locator('text= Add To Cart').click();
-            break;
-        }
-    }
-
-    await page.locator("[routerlink*='cart']").click();
-    await page.locator('div li').first().waitFor();
     const bool = await page.locator('h3:has-text("ZARA COAT 3")').isVisible();
     expect(bool).toBeTruthy();
 
